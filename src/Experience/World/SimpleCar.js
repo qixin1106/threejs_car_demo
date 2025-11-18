@@ -30,41 +30,41 @@ export default class SimpleCar {
         this.rearWheelMesh2 = this.simpleCarModel.rearWheelMesh2
         this.chassisMesh = this.simpleCarModel.chassisMesh
 
-        this.initChaseCamera()
+        // this.initChaseCamera() // Commented out - using camera system in Camera.js instead
     }
 
-    initChaseCamera() {
-        this.chaseCamera = new THREE.Object3D()
-        this.chaseCameraPivot = new THREE.Object3D()
-        this.view = new THREE.Vector3()
+    // initChaseCamera() {
+    //     this.chaseCamera = new THREE.Object3D()
+    //     this.chaseCameraPivot = new THREE.Object3D()
+    //     this.view = new THREE.Vector3()
 
-        this.chaseCamera.position.set(0, 5, -8) // Adjusted position for better view
-        this.chaseCameraPivot.position.set(0, 0, 0)
-        this.chaseCamera.add(this.chaseCameraPivot)
-        this.scene.add(this.chaseCamera)
+    //     this.chaseCamera.position.set(0, 5, -8) // Adjusted position for better view
+    //     this.chaseCameraPivot.position.set(0, 0, 0)
+    //     this.chaseCamera.add(this.chaseCameraPivot)
+    //     this.scene.add(this.chaseCamera)
 
-        if (this.chassisMesh) {
-            this.chassisMesh.add(this.chaseCamera)
-        }
-    }
+    //     if (this.chassisMesh) {
+    //         this.chassisMesh.add(this.chaseCamera)
+    //     }
+    // }
 
     // Only modify the updateChaseCamera method
 
-    updateChaseCamera() {
-        // Skip chase camera updates if in testing mode
-        if (this.experience.camera.testingMode) {
-            return
-        }
+    // updateChaseCamera() {
+    //     // Skip chase camera updates if in testing mode
+    //     if (this.experience.camera.testingMode) {
+    //         return
+    //     }
 
-        this.chaseCameraPivot.getWorldPosition(this.view)
+    //     this.chaseCameraPivot.getWorldPosition(this.view)
 
-        if (this.view.y < 1) {
-            this.view.y = 1
-        }
+    //     if (this.view.y < 1) {
+    //         this.view.y = 1
+    //     }
 
-        this.experience.camera.instance.position.lerp(this.view, 0.3)
-        this.experience.camera.instance.lookAt(this.chassisMesh.position)
-    }
+    //     this.experience.camera.instance.position.lerp(this.view, 0.3)
+    //     this.experience.camera.instance.lookAt(this.chassisMesh.position)
+    // }
 
 
     update() {
@@ -88,7 +88,7 @@ export default class SimpleCar {
             this.simpleCarModel.updateMeshPosition(this.rearWheelMesh2, this.vehicle.wheelBodies[1])
         }
 
-        this.updateChaseCamera()
+        // this.updateChaseCamera() // Commented out - using camera system in Camera.js instead
 
         // Update the physics
         //this.simpleCarPhysics.update()
