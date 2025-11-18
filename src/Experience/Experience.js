@@ -41,9 +41,14 @@ export default class Experience {
 
         this.world = new World()
 
-        // Access simpleCar directly from world
-        if (this.world.simpleCar) {
-            this.simpleCar = this.world.simpleCar
+        // Store reference to simpleCar
+        this.simpleCar = this.world.simpleCar
+
+        // Fallback if simpleCar is not immediately available
+        if (!this.simpleCar) {
+            setTimeout(() => {
+                this.simpleCar = this.world.simpleCar
+            }, 1000)
         }
 
         // Sizes resize event
@@ -65,13 +70,14 @@ export default class Experience {
     // Only modify the update method
 
     update() {
-        this.camera.update() // Add this line to update the orbit controls
-        this.renderer.update()
         this.worldPhysics.update()
-
         if (this.simpleCar) {
             this.simpleCar.update()
         }
+
+        this.camera.update() // Add this line to update the orbit controls
+        this.renderer.update()
+
     }
 
     destroy() {
